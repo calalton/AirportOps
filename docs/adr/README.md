@@ -15,3 +15,4 @@ records *what* we decided and *why*; the PR links to it.
 | [0002](0002-nextjs-app-router-stack.md) | Use Next.js (App Router, TypeScript, Tailwind) | Accepted |
 | [0003](0003-agent-skills.md) | Vendor agent skills into `.claude/skills` | Accepted |
 | [0004](0004-storybook.md) | Add Storybook for component development | Accepted |
+| [0005](0005-atomic-design-structure.md) | Organise components with atomic design | Accepted |
