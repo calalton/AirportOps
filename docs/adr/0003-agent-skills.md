@@ -21,3 +21,6 @@ Skills are pinned to the copied snapshot; update manually. Several skills overla
 
 ## Addendum (2026-12-03)
 Added: `mongodb/agent-skills` (Apache-2.0, official; `mongodb/scripts/create-ephemeral.sh` calls the Atlas API only when asked to provision a cluster), `tailwindcss` from `pedronauck/skills` (MIT; Tailwind Labs publishes no official skill), and `nextjs-route-handlers` from `davepoon/buildwithclaude` (MIT; community, no official Next.js endpoint skill exists — verify against `node_modules/next/dist/docs/`).
+
+## Addendum 2 (2026-12-03)
+Unneeded skills pruned; see ADR 0004.
