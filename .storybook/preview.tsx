@@ -1,10 +1,12 @@
 import { definePreview } from '@storybook/nextjs-vite'
+import '../src/app/globals.css'
 
 export default definePreview({
   addons: [],
   parameters: {
+    a11y: { test: 'error' },
     options: {
-      storySort: { order: ['Atoms', 'Molecules', 'Organisms'] },
+      storySort: { order: ['Components', ['Atoms', 'Molecules', 'Organisms']] },
     },
     controls: {
       matchers: {

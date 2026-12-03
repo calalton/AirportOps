@@ -1,4 +1,5 @@
 import { defineMain } from '@storybook/nextjs-vite/node';
+import tailwindcss from '@tailwindcss/vite';
 
 export default defineMain({
   "stories": [
@@ -14,5 +15,9 @@ export default defineMain({
   "framework": "@storybook/nextjs-vite",
   "staticDirs": [
     "../public"
-  ]
+  ],
+  async viteFinal(config) {
+    config.plugins = [...(config.plugins ?? []), tailwindcss()];
+    return config;
+  },
 });
