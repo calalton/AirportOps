@@ -24,3 +24,6 @@ Added: `mongodb/agent-skills` (Apache-2.0, official; `mongodb/scripts/create-eph
 
 ## Addendum 2 (2026-12-03)
 Unneeded skills pruned; see ADR 0004.
+
+## Addendum 3 (2026-12-03)
+Added web animation skills from `emilkowalski/skills` (MIT; licence in `.claude/EMILKOWALSKI-LICENSE`): emil-design-eng, animate, improve-animations, review-animations, animation-performance, animation-vocabulary, choreograph, find-animation-opportunities, remove-animations, fix-layout-shift, break-ui, ask-emil. Excluded the Swift, Expo, mobile, gestures and Apple skills. `fix-layout-shift` includes a `shifts.cjs` script that drives a browser; review before running.
