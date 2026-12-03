@@ -1,0 +1,16 @@
+# Architecture Decision Records
+
+Every change pushed to this repo has an ADR here instead of a ticket. The ADR
+records *what* we decided and *why*; the PR links to it.
+
+- Copy `template.md` to `NNNN-short-title.md` (next number, zero-padded).
+- Status: `Proposed` → `Accepted` → optionally `Superseded by NNNN`.
+- Never edit an accepted ADR's decision; write a new one that supersedes it.
+
+## Index
+
+| # | Title | Status |
+|---|-------|--------|
+| [0001](0001-record-decisions-as-adrs.md) | Record decisions as ADRs instead of tickets | Accepted |
+| [0002](0002-nextjs-app-router-stack.md) | Use Next.js (App Router, TypeScript, Tailwind) | Accepted |
+| [0003](0003-agent-skills.md) | Vendor agent skills into `.claude/skills` | Accepted |
