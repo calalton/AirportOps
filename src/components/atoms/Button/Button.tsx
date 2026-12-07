@@ -8,8 +8,8 @@ type Common = {
   /** Where the icon sits when both icon and text are given. */
   iconPosition?: "start" | "end";
   /**
-   * Marks the current item (header tab, nav link, toggle) with a solid accent fill
-   * that suits the variant. Sets `aria-current="page"` on links, `aria-selected` for
+   * Marks the current item (header tab, nav link, toggle) with a simple
+   * monotone inversion. Sets `aria-current="page"` on links, `aria-selected` for
    * `role="tab"`, otherwise `aria-pressed`.
    */
   active?: boolean;
@@ -32,15 +32,15 @@ type IconOnly = { children?: undefined; icon: IconName; "aria-label": string };
 export type ButtonProps = (AsButton | AsLink) & (WithText | IconOnly);
 
 // What differs per variant, at rest and when `active`. Everything else lives in `base`;
-// shadow colour comes from --glow. Active is a solid fill: indigo on `dark`, soft indigo on `light`.
+// shadow colour comes from --glow. Active is monotone: the button inverts (white on `dark`, charcoal on `light`).
 const variants = {
   dark: {
     rest: "bg-[#1a1a1a] text-white [--glow:rgba(0,0,0,0.28)] hover:bg-black",
-    active: "bg-indigo-600 text-white [--glow:rgba(79,70,229,0.35)]",
+    active: "bg-white text-[#1a1a1a] ring-1 ring-black/25 [--glow:rgba(0,0,0,0.14)]",
   },
   light: {
     rest: "bg-white text-[#1a1a1a] ring-1 ring-black/10 [--glow:rgba(0,0,0,0.14)] hover:bg-neutral-50",
-    active: "bg-indigo-200 text-[#1a1a1a] ring-1 ring-black/10 [--glow:rgba(165,180,252,0.35)]",
+    active: "bg-neutral-800 text-white ring-1 ring-white/30 [--glow:rgba(0,0,0,0.4)]",
   },
 } as const;
 

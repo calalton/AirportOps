@@ -96,7 +96,7 @@ export const ActiveDark = meta.story({
   },
 });
 
-/** Active state on a light button (dark surface): soft indigo fill. */
+/** Active state on a light button (dark surface): charcoal fill. */
 export const ActiveLight = meta.story({
   args: { variant: "light", active: true, icon: "plane", children: "Flights" },
 });
