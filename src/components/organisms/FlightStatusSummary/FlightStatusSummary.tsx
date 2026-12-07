@@ -57,7 +57,7 @@ export function FlightStatusSummary({
     >
       <div className="flex items-center gap-2.5">
         <LiveIndicator />
-        <h2 id={titleId} className={`text-base font-semibold ${look.title}`}>
+        <h2 id={titleId} className={`font-display text-subtitle font-semibold ${look.title}`}>
           {title}
         </h2>
       </div>

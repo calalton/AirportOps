@@ -31,7 +31,7 @@ export function AirlineLogo({
       <span
         {...a11y}
         style={{ width: size, height: size }}
-        className={`inline-flex shrink-0 items-center justify-center rounded-full bg-paper-hover text-xs font-semibold text-on-light-secondary ring-1 ring-outline-subtle ${className}`}
+        className={`inline-flex shrink-0 items-center justify-center rounded-full bg-paper-hover font-display text-caption font-semibold text-on-light-secondary ring-1 ring-outline-subtle ${className}`}
       >
         {iata.toUpperCase().slice(0, 3)}
       </span>

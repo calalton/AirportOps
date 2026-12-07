@@ -87,14 +87,14 @@ export function FlightCard({
           </span>
         )}
         <div className="relative min-w-0">
-          <h3 className="truncate text-lg font-semibold leading-tight">
+          <h3 className="truncate font-display text-subtitle font-semibold leading-tight">
             {airline}
           </h3>
           {(flightNumber || state) && (
-            <p className="mt-0.5 flex items-center gap-2 text-sm text-on-sky-muted">
-              {flightNumber && <span>{flightNumber}</span>}
+            <p className="mt-0.5 flex items-center gap-2 text-label text-on-sky-muted">
+              {flightNumber && <span className="tabular-nums">{flightNumber}</span>}
               {state && (
-                <span className="inline-flex items-center gap-1 whitespace-nowrap font-semibold">
+                <span className="inline-flex items-center gap-1 whitespace-nowrap font-bold">
                   <Icon name={state.icon} size={12} />
                   {statusText}
                 </span>

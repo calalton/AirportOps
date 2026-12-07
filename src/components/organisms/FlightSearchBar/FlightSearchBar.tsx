@@ -119,7 +119,7 @@ export function FlightSearchBar({
               setSubmitted(false);
               onChange({ ...emptyFilters, direction: value.direction });
             }}
-            className={`min-h-11 cursor-pointer rounded-full px-4 text-sm font-medium underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus disabled:cursor-default disabled:no-underline disabled:opacity-40 ${look.clear}`}
+            className={`min-h-11 cursor-pointer rounded-full px-4 font-display text-label font-medium underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus disabled:cursor-default disabled:no-underline disabled:opacity-40 ${look.clear}`}
           >
             Clear
           </button>

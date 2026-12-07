@@ -41,7 +41,7 @@ const looks = {
 } as const;
 
 export const fieldControl = (variant: Variant = "light") =>
-  `w-full min-w-0 bg-transparent text-base font-medium outline-none ${looks[variant].control}`;
+  `w-full min-w-0 bg-transparent font-display text-body font-medium outline-none ${looks[variant].control}`;
 
 export function Field({
   label,
@@ -68,7 +68,7 @@ export function Field({
       <span className="flex min-w-0 flex-1 flex-col">
         <span
           aria-hidden={group || undefined}
-          className={`text-xs font-medium ${look.label}`}
+          className={`text-caption ${look.label}`}
         >
           {label}
         </span>

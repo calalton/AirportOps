@@ -81,10 +81,10 @@ export function FlightStop({
 
   return (
     <div className={`min-w-0 ${className}`}>
-      <p className={`text-lg font-semibold leading-tight ${t.code}`}>{code}</p>
-      <p className={`truncate text-xl leading-snug ${t.city}`}>{city}</p>
+      <p className={`font-display text-subtitle font-semibold ${t.code}`}>{code}</p>
+      <p className={`truncate text-title ${t.city}`}>{city}</p>
       <p
-        className={`mt-1 flex flex-wrap items-baseline gap-x-2 text-sm ${t.time}`}
+        className={`mt-1 flex flex-wrap items-baseline gap-x-2 text-label tabular-nums ${t.time}`}
       >
         <time
           dateTime={at}
@@ -97,7 +97,7 @@ export function FlightStop({
             <span className="sr-only">Estimated</span>
             <time
               dateTime={estimatedAt}
-              className={`font-semibold ${t.strong}`}
+              className={`font-bold ${t.strong}`}
             >
               {formatStopTime(
                 estimatedAt,
@@ -108,7 +108,7 @@ export function FlightStop({
           </>
         )}
       </p>
-      {where && <p className={`mt-0.5 text-sm ${t.time}`}>{where}</p>}
+      {where && <p className={`mt-0.5 text-label ${t.time}`}>{where}</p>}
     </div>
   );
 }

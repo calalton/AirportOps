@@ -57,13 +57,13 @@ const variants = {
 } as const;
 
 const sizes = {
-  md: { iconOnly: "p-5 text-xl", withText: "px-12 py-5 text-xl" },
-  sm: { iconOnly: "p-3.5 text-base", withText: "px-7 py-4 text-base" },
+  md: { iconOnly: "p-5 text-title", withText: "px-12 py-5 text-title" },
+  sm: { iconOnly: "p-3.5 text-body", withText: "px-7 py-4 text-body" },
 } as const;
 
 const base = [
   "inline-flex shrink-0 cursor-pointer whitespace-nowrap touch-manipulation select-none items-center justify-center gap-3",
-  "rounded-full font-medium",
+  "rounded-full font-display font-medium",
   "shadow-button hover:shadow-button-hover",
   "transition-[transform,box-shadow,background-color,color] duration-(--duration-press) ease-press active:scale-[0.97]",
   "motion-reduce:transition-none motion-reduce:active:scale-100",

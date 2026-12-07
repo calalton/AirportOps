@@ -24,3 +24,4 @@ records *what* we decided and *why*; the PR links to it.
 | [0011](0011-flight-status-summary.md) | FlightStatusSummary organism | Accepted |
 | [0012](0012-flight-search-bar.md) | FlightSearchBar organism | Accepted |
 | [0013](0013-field-validation.md) | Field validation: native controls, no form library | Accepted |
+| [0014](0014-typography.md) | Typography: Fredoka and Nunito with a size scale | Accepted |

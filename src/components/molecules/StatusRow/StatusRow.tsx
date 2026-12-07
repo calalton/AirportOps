@@ -25,12 +25,12 @@ export function StatusRow({
     <>
       <StatusSwatch tone={tone} variant={lightText ? "dark" : "light"} />
       <span
-        className={`flex-1 text-left text-sm ${lightText ? "text-on-dark-secondary" : "text-on-light-secondary"}`}
+        className={`flex-1 text-left text-label ${lightText ? "text-on-dark-secondary" : "text-on-light-secondary"}`}
       >
         {label}
       </span>
       <span
-        className={`text-base font-medium tabular-nums ${lightText ? "text-paper" : "text-ink"}`}
+        className={`text-body font-bold tabular-nums ${lightText ? "text-paper" : "text-ink"}`}
       >
         {count}
       </span>

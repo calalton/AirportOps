@@ -39,7 +39,7 @@ function Colours() {
   return (
     <div className="space-y-12 p-8">
       <header>
-        <h1 className="text-2xl font-semibold text-ink">Colours</h1>
+        <h1 className="font-display text-headline font-semibold text-ink">Colours</h1>
         <p className="mt-1 text-on-light-secondary">
           Every colour token. Use the class (for example <code>bg-ink</code>, <code>text-on-dark-muted</code>,{" "}
           <code>ring-outline-subtle</code>) or the CSS variable. Values are defined in <code>globals.css</code>.
@@ -48,7 +48,7 @@ function Colours() {
 
       {colorGroups.map((group) => (
         <section key={group.title} aria-labelledby={`g-${group.title}`}>
-          <h2 id={`g-${group.title}`} className="mb-4 text-lg font-semibold text-ink">
+          <h2 id={`g-${group.title}`} className="mb-4 font-display text-subtitle font-semibold text-ink">
             {group.title}
           </h2>
           <ul className="grid grid-cols-[repeat(auto-fill,minmax(15rem,1fr))] gap-4">
@@ -74,7 +74,7 @@ function Colours() {
       ))}
 
       <section aria-labelledby="pairs">
-        <h2 id="pairs" className="mb-4 text-lg font-semibold text-ink">
+        <h2 id="pairs" className="mb-4 font-display text-subtitle font-semibold text-ink">
           Contrast pairings
         </h2>
         <table className="w-full max-w-3xl text-left text-sm">
