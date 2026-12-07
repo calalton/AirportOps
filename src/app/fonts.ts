@@ -1,15 +1,18 @@
-import { Fredoka, Nunito } from "next/font/google";
+import { Barlow, Saira } from "next/font/google";
 
-export const display = Fredoka({
+export const display = Saira({
   subsets: ["latin"],
-  variable: "--font-fredoka",
+  axes: ["wdth"],
+  style: ["normal", "italic"],
+  variable: "--font-saira",
   display: "swap",
 });
 
-export const sans = Nunito({
+export const sans = Barlow({
   subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
   style: ["normal", "italic"],
-  variable: "--font-nunito",
+  variable: "--font-barlow",
   display: "swap",
 });
 
