@@ -2,6 +2,7 @@ import { useState } from "react";
 import preview from "../../.storybook/preview";
 import { expect } from "storybook/test";
 import { colorGroups, colorPairs } from "./colors";
+import { testOnly } from "../../.storybook/testOnly";
 
 function readToken(name: string) {
   const declared = getComputedStyle(document.documentElement).getPropertyValue(name).trim();
@@ -133,8 +134,8 @@ const meta = preview.meta({
 
 export const AllColours = meta.story({
   name: "All colours",
-  play: async ({ canvas }) => {
+  play: testOnly(async ({ canvas }) => {
     await expect(await canvas.findByText("--color-ink · #1a1a1a")).toBeVisible();
     await expect(canvas.getAllByRole("listitem").length).toBeGreaterThan(15);
-  },
+  }),
 });

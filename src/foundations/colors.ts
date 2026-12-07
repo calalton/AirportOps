@@ -40,8 +40,11 @@ export const colorGroups: ColorGroup[] = [
       { name: "--color-outline-faint", usage: "Light card at rest" },
       { name: "--color-outline-subtle", usage: "Light button at rest" },
       { name: "--color-outline-on-light", usage: "Active dark button and active dark card (white fill)" },
+      { name: "--color-outline-faint-on-dark", usage: "Dividers on dark surfaces" },
       { name: "--color-outline-on-dark", usage: "Active light button and active light card" },
       { name: "--color-focus", usage: "Keyboard focus ring" },
+      { name: "--color-error", usage: "Invalid field border and icon on light surfaces" },
+      { name: "--color-error-on-dark", usage: "Invalid field border and icon on dark surfaces" },
     ],
   },
   {
@@ -70,6 +73,11 @@ export const colorGroups: ColorGroup[] = [
       { name: "--color-chart-medium", usage: "Third status segment" },
       { name: "--color-chart-soft", usage: "Fourth status segment" },
       { name: "--color-chart-faint", usage: "Fifth status segment" },
+      { name: "--color-chart-accent-on-dark", usage: "First status segment on dark surfaces" },
+      { name: "--color-chart-strong-on-dark", usage: "Second status segment on dark surfaces" },
+      { name: "--color-chart-medium-on-dark", usage: "Third status segment on dark surfaces" },
+      { name: "--color-chart-soft-on-dark", usage: "Fourth status segment on dark surfaces" },
+      { name: "--color-chart-faint-on-dark", usage: "Fifth status segment on dark surfaces" },
     ],
   },
   {
@@ -94,4 +102,6 @@ export const colorPairs: { fg: ColorToken["name"]; bg: ColorToken["name"]; use: 
   { fg: "--color-on-sky-muted", bg: "--color-sky-bottom", use: "Flight number and status on sky header", min: 4.5 },
   { fg: "--color-focus", bg: "--color-paper", use: "Focus ring on light (non-text)", min: 3 },
   { fg: "--color-focus", bg: "--color-ink", use: "Focus ring on dark (non-text)", min: 3 },
+  { fg: "--color-error", bg: "--color-paper", use: "Invalid border on light (non-text)", min: 3 },
+  { fg: "--color-error-on-dark", bg: "--color-charcoal", use: "Invalid border on dark (non-text)", min: 3 },
 ];

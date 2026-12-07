@@ -22,8 +22,11 @@
   --color-outline-faint: rgb(0 0 0 / 0.05);
   --color-outline-subtle: rgb(0 0 0 / 0.1);
   --color-outline-on-light: rgb(0 0 0 / 0.25);
+  --color-outline-faint-on-dark: rgb(255 255 255 / 0.1);
   --color-outline-on-dark: rgb(255 255 255 / 0.3);
   --color-focus: #2563eb;
+  --color-error: #dc2626;
+  --color-error-on-dark: #f87171;
 
   --color-dot-dark: var(--color-neutral-500);
   --color-line-dark: var(--color-neutral-600);
@@ -40,6 +43,11 @@
   --color-chart-medium: var(--color-neutral-500);
   --color-chart-soft: #bdbdbd;
   --color-chart-faint: #dcdcdc;
+  --color-chart-accent-on-dark: #5aa5da;
+  --color-chart-strong-on-dark: var(--color-paper);
+  --color-chart-medium-on-dark: var(--color-on-dark-muted);
+  --color-chart-soft-on-dark: var(--color-neutral-500);
+  --color-chart-faint-on-dark: var(--color-neutral-600);
 
   --color-glow-soft: rgb(0 0 0 / 0.14);
   --color-glow: rgb(0 0 0 / 0.28);
@@ -52,6 +60,7 @@
 
   --radius-card: 2rem;
   --radius-card-inner: 1.5rem;
+  --radius-field: 1rem;
 
   --ease-press: cubic-bezier(0.23, 1, 0.32, 1);
   --duration-press: 150ms;
