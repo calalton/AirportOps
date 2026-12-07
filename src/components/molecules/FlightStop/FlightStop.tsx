@@ -19,12 +19,24 @@ export type FlightStopProps = {
 };
 
 const text = {
-  dark: { code: "text-paper", city: "text-on-dark-secondary", time: "text-on-dark-muted", strong: "text-paper" },
-  light: { code: "text-ink", city: "text-on-light-secondary", time: "text-on-light-muted", strong: "text-ink" },
+  dark: {
+    code: "text-paper",
+    city: "text-on-dark-secondary",
+    time: "text-on-dark-muted",
+    strong: "text-paper",
+  },
+  light: {
+    code: "text-ink",
+    city: "text-on-light-secondary",
+    time: "text-on-light-muted",
+    strong: "text-ink",
+  },
 } as const;
 
-const part = (parts: Intl.DateTimeFormatPart[], type: Intl.DateTimeFormatPartTypes) =>
-  parts.find((p) => p.type === type)?.value ?? "";
+const part = (
+  parts: Intl.DateTimeFormatPart[],
+  type: Intl.DateTimeFormatPartTypes,
+) => parts.find((p) => p.type === type)?.value ?? "";
 
 /**
  * "Aug 26, 8:30 PM", or just "8:30 PM" with `timeOnly`. Built from parts so the result is the same in
@@ -40,11 +52,14 @@ export function formatStopTime(at: string, timeZone = "UTC", timeOnly = false) {
     timeZone,
   }).formatToParts(new Date(at));
   const time = `${part(parts, "hour")}:${part(parts, "minute")} ${part(parts, "dayPeriod").toUpperCase()}`;
-  return timeOnly ? time : `${part(parts, "month")} ${part(parts, "day")}, ${time}`;
+  return timeOnly
+    ? time
+    : `${part(parts, "month")} ${part(parts, "day")}, ${time}`;
 }
 
 const sameDay = (a: string, b: string, timeZone = "UTC") =>
-  formatStopTime(a, timeZone).split(",")[0] === formatStopTime(b, timeZone).split(",")[0];
+  formatStopTime(a, timeZone).split(",")[0] ===
+  formatStopTime(b, timeZone).split(",")[0];
 
 export function FlightStop({
   code,
@@ -60,21 +75,35 @@ export function FlightStop({
 }: FlightStopProps) {
   const t = text[variant];
   const changed = !cancelled && estimatedAt !== undefined && estimatedAt !== at;
-  const where = [terminal && `Terminal ${terminal}`, gate && `Gate ${gate}`].filter(Boolean).join(" · ");
+  const where = [terminal && `Terminal ${terminal}`, gate && `Gate ${gate}`]
+    .filter(Boolean)
+    .join(" · ");
 
   return (
     <div className={`min-w-0 ${className}`}>
       <p className={`text-lg font-semibold leading-tight ${t.code}`}>{code}</p>
       <p className={`truncate text-xl leading-snug ${t.city}`}>{city}</p>
-      <p className={`mt-1 flex flex-wrap items-baseline gap-x-2 text-sm ${t.time}`}>
-        <time dateTime={at} className={cancelled || changed ? "line-through" : undefined}>
+      <p
+        className={`mt-1 flex flex-wrap items-baseline gap-x-2 text-sm ${t.time}`}
+      >
+        <time
+          dateTime={at}
+          className={cancelled || changed ? "line-through" : undefined}
+        >
           {formatStopTime(at, timeZone)}
         </time>
         {changed && (
           <>
             <span className="sr-only">Estimated</span>
-            <time dateTime={estimatedAt} className={`font-semibold ${t.strong}`}>
-              {formatStopTime(estimatedAt, timeZone, sameDay(at, estimatedAt, timeZone))}
+            <time
+              dateTime={estimatedAt}
+              className={`font-semibold ${t.strong}`}
+            >
+              {formatStopTime(
+                estimatedAt,
+                timeZone,
+                sameDay(at, estimatedAt, timeZone),
+              )}
             </time>
           </>
         )}

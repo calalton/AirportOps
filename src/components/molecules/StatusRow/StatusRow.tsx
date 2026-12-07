@@ -8,26 +8,55 @@ export type StatusRowProps = {
   active?: boolean;
   /** Makes the row a toggle button, e.g. to filter by this status. */
   onClick?: () => void;
+  /** `light` for light surfaces, `dark` for dark surfaces. */
+  variant?: "dark" | "light";
 };
 
-export function StatusRow({ tone, label, count, active = false, onClick }: StatusRowProps) {
+export function StatusRow({
+  tone,
+  label,
+  count,
+  active = false,
+  onClick,
+  variant = "light",
+}: StatusRowProps) {
+  const lightText = (variant === "dark") !== active;
   const content = (
     <>
-      <StatusSwatch tone={tone} />
-      <span className={`flex-1 text-left text-sm ${active ? "text-on-dark-secondary" : "text-on-light-secondary"}`}>{label}</span>
-      <span className={`text-base font-medium tabular-nums ${active ? "text-paper" : "text-ink"}`}>{count}</span>
+      <StatusSwatch tone={tone} variant={lightText ? "dark" : "light"} />
+      <span
+        className={`flex-1 text-left text-sm ${lightText ? "text-on-dark-secondary" : "text-on-light-secondary"}`}
+      >
+        {label}
+      </span>
+      <span
+        className={`text-base font-medium tabular-nums ${lightText ? "text-paper" : "text-ink"}`}
+      >
+        {count}
+      </span>
     </>
   );
+  const divider =
+    variant === "dark"
+      ? "border-outline-faint-on-dark"
+      : "border-outline-faint";
+  const surface = active
+    ? variant === "dark"
+      ? "bg-paper"
+      : "bg-charcoal"
+    : variant === "dark"
+      ? "hover:bg-charcoal"
+      : "hover:bg-paper-hover";
   return (
-    <li className="border-b border-outline-faint last:border-b-0 has-[[aria-pressed=true]]:border-transparent">
+    <li
+      className={`border-b last:border-b-0 has-[[aria-pressed=true]]:border-transparent ${divider}`}
+    >
       {onClick ? (
         <button
           type="button"
           aria-pressed={active}
           onClick={onClick}
-          className={`-mx-3 flex w-[calc(100%+1.5rem)] cursor-pointer items-center gap-4 rounded-2xl px-3 py-3 transition-colors duration-(--duration-press) ease-press focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus motion-reduce:transition-none ${
-            active ? "bg-charcoal" : "hover:bg-paper-hover"
-          }`}
+          className={`-mx-3 flex min-h-11 w-[calc(100%+1.5rem)] cursor-pointer items-center gap-4 rounded-2xl px-3 py-3 transition-colors duration-(--duration-press) ease-press focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus motion-reduce:transition-none forced-colors:aria-pressed:bg-[Highlight] forced-colors:aria-pressed:text-[HighlightText] ${surface}`}
         >
           {content}
         </button>

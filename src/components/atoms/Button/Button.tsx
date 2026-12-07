@@ -1,10 +1,17 @@
 import Link from "next/link";
-import type { AnchorHTMLAttributes, ButtonHTMLAttributes, MouseEvent, ReactNode } from "react";
+import type {
+  AnchorHTMLAttributes,
+  ButtonHTMLAttributes,
+  MouseEvent,
+  ReactNode,
+} from "react";
 import { Icon, type IconName } from "../Icon";
 
 type Common = {
   /** `dark` for light surfaces, `light` for dark surfaces. */
   variant?: "dark" | "light";
+  /** `sm` for compact placements such as a form row. */
+  size?: "md" | "sm";
   /** Where the icon sits when both icon and text are given. */
   iconPosition?: "start" | "end";
   /**
@@ -20,8 +27,15 @@ type Common = {
   loading?: boolean;
 };
 
-type AsButton = Common & Omit<ButtonHTMLAttributes<HTMLButtonElement>, "children"> & { href?: undefined };
-type AsLink = Common & Omit<AnchorHTMLAttributes<HTMLAnchorElement>, "children"> & { href: string; disabled?: boolean };
+type AsButton = Common &
+  Omit<ButtonHTMLAttributes<HTMLButtonElement>, "children"> & {
+    href?: undefined;
+  };
+type AsLink = Common &
+  Omit<AnchorHTMLAttributes<HTMLAnchorElement>, "children"> & {
+    href: string;
+    disabled?: boolean;
+  };
 
 type WithText = { children: ReactNode; icon?: IconName };
 /** Icon only: an accessible name is required because there is no text. */
@@ -32,17 +46,24 @@ export type ButtonProps = (AsButton | AsLink) & (WithText | IconOnly);
 const variants = {
   dark: {
     rest: "bg-ink text-paper [--glow:var(--color-glow)] hover:bg-ink-strong",
-    active: "bg-paper text-ink ring-1 ring-outline-on-light [--glow:var(--color-glow-soft)]",
+    active:
+      "bg-paper text-ink ring-1 ring-outline-on-light [--glow:var(--color-glow-soft)]",
   },
   light: {
     rest: "bg-paper text-ink ring-1 ring-outline-subtle [--glow:var(--color-glow-soft)] hover:bg-paper-hover",
-    active: "bg-charcoal text-paper ring-1 ring-outline-on-dark [--glow:var(--color-glow-strong)]",
+    active:
+      "bg-charcoal text-paper ring-1 ring-outline-on-dark [--glow:var(--color-glow-strong)]",
   },
+} as const;
+
+const sizes = {
+  md: { iconOnly: "p-5 text-xl", withText: "px-12 py-5 text-xl" },
+  sm: { iconOnly: "p-3.5 text-base", withText: "px-7 py-4 text-base" },
 } as const;
 
 const base = [
   "inline-flex shrink-0 cursor-pointer whitespace-nowrap touch-manipulation select-none items-center justify-center gap-3",
-  "rounded-full text-xl font-medium",
+  "rounded-full font-medium",
   "shadow-button hover:shadow-button-hover",
   "transition-[transform,box-shadow,background-color,color] duration-(--duration-press) ease-press active:scale-[0.97]",
   "motion-reduce:transition-none motion-reduce:active:scale-100",
@@ -58,6 +79,7 @@ const isInternal = (href: string, target?: string) =>
 export function Button(props: ButtonProps) {
   const {
     variant = "dark",
+    size = "md",
     iconPosition = "start",
     active,
     loading = false,
@@ -67,20 +89,29 @@ export function Button(props: ButtonProps) {
     ...rest
   } = props;
 
+  const iconSize = size === "sm" ? 20 : 24;
   const isActive = active === true;
   const iconOnly = children === undefined || children === null;
-  const blocked = loading || ("disabled" in rest && !!rest.disabled && rest.href !== undefined);
+  const blocked =
+    loading ||
+    ("disabled" in rest && !!rest.disabled && rest.href !== undefined);
   const glyph = loading ? (
-    <Icon name="loading" className="shrink-0 animate-spin motion-reduce:animate-none" />
+    <Icon
+      name="loading"
+      size={iconSize}
+      className="shrink-0 animate-spin motion-reduce:animate-none"
+    />
   ) : icon ? (
-    <Icon name={icon} className="shrink-0" />
+    <Icon name={icon} size={iconSize} className="shrink-0" />
   ) : null;
 
   const classes = [
     base,
-    iconOnly ? "p-5" : "px-12 py-5",
+    sizes[size][iconOnly ? "iconOnly" : "withText"],
     variants[variant][isActive ? "active" : "rest"],
-    blocked && rest.href !== undefined ? "pointer-events-none cursor-not-allowed opacity-50 shadow-none" : "",
+    blocked && rest.href !== undefined
+      ? "pointer-events-none cursor-not-allowed opacity-50 shadow-none"
+      : "",
     className,
   ]
     .filter(Boolean)
@@ -95,7 +126,14 @@ export function Button(props: ButtonProps) {
   );
 
   if (rest.href !== undefined) {
-    const { href, onClick, target, rel, disabled: _disabled, ...anchor } = rest as AsLink;
+    const {
+      href,
+      onClick,
+      target,
+      rel,
+      disabled: _disabled,
+      ...anchor
+    } = rest as AsLink;
     void _disabled;
     const shared = {
       ...(anchor as object),
@@ -106,7 +144,9 @@ export function Button(props: ButtonProps) {
       "aria-busy": loading || undefined,
       "aria-disabled": blocked || undefined,
       tabIndex: blocked ? -1 : undefined,
-      onClick: blocked ? (e: MouseEvent<HTMLAnchorElement>) => e.preventDefault() : onClick,
+      onClick: blocked
+        ? (e: MouseEvent<HTMLAnchorElement>) => e.preventDefault()
+        : onClick,
     };
     return isInternal(href, target) ? (
       <Link href={href} {...shared}>

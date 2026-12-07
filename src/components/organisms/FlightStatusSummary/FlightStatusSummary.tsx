@@ -1,5 +1,6 @@
 import { StatusRow } from "../../molecules/StatusRow";
 import type { StatusTone } from "../../atoms/StatusSwatch";
+import { useId } from "react";
 import { Donut } from "./Donut";
 import { LiveIndicator } from "../../atoms/LiveIndicator";
 
@@ -9,7 +10,11 @@ const groups = [
   { key: "delayed", label: "Delayed", tone: "medium" },
   { key: "landed", label: "Landed", tone: "soft" },
   { key: "cancelled", label: "Cancelled", tone: "faint" },
-] as const satisfies readonly { key: string; label: string; tone: StatusTone }[];
+] as const satisfies readonly {
+  key: string;
+  label: string;
+  tone: StatusTone;
+}[];
 
 export type FlightStatusKey = (typeof groups)[number]["key"];
 export type FlightStatusCounts = Record<FlightStatusKey, number>;
@@ -22,33 +27,66 @@ export type FlightStatusSummaryProps = {
   /** Called with the clicked group, or `null` when the selected group is clicked again. Makes the legend rows toggle buttons. */
   onSelect?: (status: FlightStatusKey | null) => void;
   title?: string;
+  /** `light` for a white card, `dark` for a charcoal card. */
+  variant?: "dark" | "light";
   className?: string;
 };
 
-export function FlightStatusSummary({ counts, selected = null, onSelect, title = "Live Status", className = "" }: FlightStatusSummaryProps) {
+const looks = {
+  light: {
+    card: "bg-paper ring-1 ring-outline-faint shadow-card-light",
+    title: "text-ink",
+  },
+  dark: { card: "bg-ink shadow-card-dark", title: "text-paper" },
+} as const;
+
+export function FlightStatusSummary({
+  counts,
+  selected = null,
+  onSelect,
+  title = "Live Status",
+  variant = "light",
+  className = "",
+}: FlightStatusSummaryProps) {
+  const titleId = useId();
+  const look = looks[variant];
   return (
     <section
-      aria-labelledby="flight-status-title"
-      className={`w-72 rounded-card bg-paper p-5 ring-1 ring-outline-faint shadow-card-light ${className}`}
+      aria-labelledby={titleId}
+      className={`w-72 rounded-card p-5 ${look.card} ${className}`}
     >
       <div className="flex items-center gap-2.5">
         <LiveIndicator />
-        <h2 id="flight-status-title" className="text-base font-semibold text-ink">
+        <h2 id={titleId} className={`text-base font-semibold ${look.title}`}>
           {title}
         </h2>
       </div>
       <div className="py-4">
-        <Donut segments={groups.map(({ key, tone }) => ({ tone, value: counts[key] }))} dimmed={selected ? groups.filter((g) => g.key !== selected).map((g) => g.tone) : []} />
+        <Donut
+          variant={variant}
+          segments={groups.map(({ key, tone }) => ({
+            tone,
+            value: counts[key],
+          }))}
+          dimmed={
+            selected
+              ? groups.filter((g) => g.key !== selected).map((g) => g.tone)
+              : []
+          }
+        />
       </div>
       <ul className="divide-y divide-outline-faint">
         {groups.map(({ key, label, tone }) => (
           <StatusRow
             key={key}
             tone={tone}
+            variant={variant}
             label={label}
             count={counts[key]}
             active={selected === key}
-            onClick={onSelect && (() => onSelect(selected === key ? null : key))}
+            onClick={
+              onSelect && (() => onSelect(selected === key ? null : key))
+            }
           />
         ))}
       </ul>

@@ -2,7 +2,14 @@ import type { ReactNode } from "react";
 import { Icon, type IconName } from "../../atoms/Icon";
 import { FlightStop, type FlightStopProps } from "../../molecules/FlightStop";
 
-export type FlightStatus = "scheduled" | "on-time" | "delayed" | "boarding" | "departed" | "landed" | "cancelled";
+export type FlightStatus =
+  | "scheduled"
+  | "on-time"
+  | "delayed"
+  | "boarding"
+  | "departed"
+  | "landed"
+  | "cancelled";
 
 const statuses: Record<FlightStatus, { label: string; icon: IconName }> = {
   scheduled: { label: "Scheduled", icon: "clock" },
@@ -66,10 +73,21 @@ export function FlightCard({
   const appearance = active ? inverse[variant] : variant;
   const look = looks[appearance];
   const state = status ? statuses[status] : undefined;
-  const statusText = state && (status === "delayed" && delayMinutes ? `${state.label} ${delayMinutes} min` : state.label);
+  const statusText =
+    state &&
+    (status === "delayed" && delayMinutes
+      ? `${state.label} ${delayMinutes} min`
+      : state.label);
   const cancelled = status === "cancelled";
-  const fill = active && appearance === "dark" ? "bg-charcoal ring-1 ring-outline-on-dark shadow-card-dark" : look.card;
-  const outline = active ? (appearance === "dark" ? "" : look.active) : look.rest;
+  const fill =
+    active && appearance === "dark"
+      ? "bg-charcoal ring-1 ring-outline-on-dark shadow-card-dark"
+      : look.card;
+  const outline = active
+    ? appearance === "dark"
+      ? ""
+      : look.active
+    : look.rest;
   return (
     <article
       aria-label={`${airline}, ${departure.code} to ${arrival.code}`}
@@ -87,14 +105,14 @@ export function FlightCard({
           </span>
         )}
         <div className="relative min-w-0">
-          <h3 className="truncate text-lg font-semibold leading-tight">{airline}</h3>
+          <h3 className="truncate text-lg font-semibold leading-tight">
+            {airline}
+          </h3>
           {(flightNumber || state) && (
             <p className="mt-0.5 flex items-center gap-2 text-sm text-on-sky-muted">
               {flightNumber && <span>{flightNumber}</span>}
               {state && (
-                <span
-                  className="inline-flex items-center gap-1 whitespace-nowrap font-semibold"
-                >
+                <span className="inline-flex items-center gap-1 whitespace-nowrap font-semibold">
                   <Icon name={state.icon} size={12} />
                   {statusText}
                 </span>
@@ -110,7 +128,10 @@ export function FlightCard({
           { label: "Arrival", stop: arrival },
         ].map(({ label, stop }, i) => (
           <li key={label} className={`relative pl-6 ${i === 0 ? "pb-4" : ""}`}>
-            <span aria-hidden="true" className={`absolute left-0 top-[0.7rem] size-1.5 rounded-full ${look.dot}`} />
+            <span
+              aria-hidden="true"
+              className={`absolute left-0 top-[0.7rem] size-1.5 rounded-full ${look.dot}`}
+            />
             {i === 0 && (
               <span
                 aria-hidden="true"

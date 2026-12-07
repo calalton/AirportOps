@@ -7,7 +7,13 @@ export type IconProps = Omit<LucideProps, "ref"> & {
   label?: string;
 };
 
-export function Icon({ name, label, size = 24, strokeWidth = 2, ...props }: IconProps) {
+export function Icon({
+  name,
+  label,
+  size = 24,
+  strokeWidth = 2,
+  ...props
+}: IconProps) {
   const Glyph = icons[name];
   return (
     <Glyph

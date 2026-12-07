@@ -13,10 +13,18 @@ export type AirlineLogoProps = {
   className?: string;
 };
 
-export function AirlineLogo({ iata, kind = "icon", size = 48, label, className = "" }: AirlineLogoProps) {
+export function AirlineLogo({
+  iata,
+  kind = "icon",
+  size = 48,
+  label,
+  className = "",
+}: AirlineLogoProps) {
   const airline = getAirline(iata);
   const src = airline ? airlineLogoUrl(airline, kind) : null;
-  const a11y = label ? { role: "img", "aria-label": label } : { "aria-hidden": true as const };
+  const a11y = label
+    ? { role: "img", "aria-label": label }
+    : { "aria-hidden": true as const };
 
   if (!airline || !src) {
     return (
@@ -39,7 +47,11 @@ export function AirlineLogo({ iata, kind = "icon", size = 48, label, className =
       width={kind === "icon" ? size : size * 3}
       unoptimized
       className={`shrink-0 object-contain ${className}`}
-      style={{ height: size, width: kind === "icon" ? size : "auto", maxWidth: kind === "icon" ? size : size * 3 }}
+      style={{
+        height: size,
+        width: kind === "icon" ? size : "auto",
+        maxWidth: kind === "icon" ? size : size * 3,
+      }}
     />
   );
 }
