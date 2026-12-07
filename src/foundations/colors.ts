@@ -63,6 +63,16 @@ export const colorGroups: ColorGroup[] = [
     ],
   },
   {
+    title: "Chart",
+    tokens: [
+      { name: "--color-chart-accent", usage: "First status segment (the one accent colour)" },
+      { name: "--color-chart-strong", usage: "Second status segment" },
+      { name: "--color-chart-medium", usage: "Third status segment" },
+      { name: "--color-chart-soft", usage: "Fourth status segment" },
+      { name: "--color-chart-faint", usage: "Fifth status segment" },
+    ],
+  },
+  {
     title: "Glow",
     tokens: [
       { name: "--color-glow-soft", usage: "Shadow colour for light buttons and the light card" },

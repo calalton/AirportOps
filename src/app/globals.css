@@ -35,6 +35,12 @@
   --color-cloud-faint: rgb(255 255 255 / 0.8);
   --color-cloud-shadow: rgb(90 140 190 / 0.35);
 
+  --color-chart-accent: #3f8fc7;
+  --color-chart-strong: var(--color-ink);
+  --color-chart-medium: var(--color-neutral-500);
+  --color-chart-soft: #bdbdbd;
+  --color-chart-faint: #dcdcdc;
+
   --color-glow-soft: rgb(0 0 0 / 0.14);
   --color-glow: rgb(0 0 0 / 0.28);
   --color-glow-strong: rgb(0 0 0 / 0.4);
