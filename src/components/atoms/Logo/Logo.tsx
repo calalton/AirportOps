@@ -5,17 +5,19 @@ export type LogoProps = {
   variant?: "dark" | "light";
   /** `lockup` is the full logo with the name and tagline; `mark` is the plane and runway alone, for small spaces. */
   layout?: "lockup" | "mark";
-  /** `md` for headers and menus, `lg` for splash and sign-in screens. */
-  size?: "md" | "lg";
+  /** `sm` for a corner badge, `md` for headers and menus, `lg` for splash and sign-in screens. */
+  size?: "sm" | "md" | "lg";
+  /** Loads the image eagerly. Use it when the logo is the first thing on screen. */
+  priority?: boolean;
   className?: string;
 };
 
 const artwork = {
-  lockup: { file: "logo-lockup", ratio: 250 / 142, widths: { md: 180, lg: 320 } },
-  mark: { file: "logo-mark", ratio: 180 / 76, widths: { md: 72, lg: 140 } },
+  lockup: { file: "logo-lockup", ratio: 264 / 142, widths: { sm: 120, md: 180, lg: 320 } },
+  mark: { file: "logo-mark", ratio: 180 / 76, widths: { sm: 48, md: 72, lg: 140 } },
 } as const;
 
-export function Logo({ variant = "light", layout = "lockup", size = "md", className = "" }: LogoProps) {
+export function Logo({ variant = "light", layout = "lockup", size = "md", priority = false, className = "" }: LogoProps) {
   const { file, ratio, widths } = artwork[layout];
   const width = widths[size];
   return (
@@ -24,6 +26,7 @@ export function Logo({ variant = "light", layout = "lockup", size = "md", classN
       width={width}
       height={Math.round(width / ratio)}
       alt="AirportOps"
+      priority={priority}
       className={className}
     />
   );

@@ -8,7 +8,7 @@ const meta = preview.meta({
   argTypes: {
     variant: { control: "inline-radio", options: ["light", "dark"] },
     layout: { control: "inline-radio", options: ["lockup", "mark"] },
-    size: { control: "inline-radio", options: ["md", "lg"] },
+    size: { control: "inline-radio", options: ["sm", "md", "lg"] },
   },
   decorators: [
     (Story, { args }) => (
