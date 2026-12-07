@@ -6,7 +6,7 @@ export default definePreview({
   parameters: {
     a11y: { test: 'error' },
     options: {
-      storySort: { order: ['Components', ['Atoms', 'Molecules', 'Organisms']] },
+      storySort: { order: ['Foundations', 'Components', ['Atoms', 'Molecules', 'Organisms']] },
     },
     controls: {
       matchers: {

@@ -1,1 +1,63 @@
 @import "tailwindcss";
+
+/* Design tokens. A value used in more than one place lives here, never inline. Colour tokens must also be listed in
+   src/foundations/colors.ts. `static` emits every variable so Storybook can list them. */
+@theme static {
+  --color-neutral-500: #737373;
+  --color-neutral-600: #525252;
+
+  --color-ink: #1a1a1a;
+  --color-ink-strong: #000000;
+  --color-charcoal: #262626;
+  --color-paper: #ffffff;
+  --color-paper-hover: #fafafa;
+
+  --color-on-dark-secondary: #e5e5e5;
+  --color-on-dark-muted: #a3a3a3;
+
+  --color-on-light-secondary: #404040;
+  --color-on-light-muted: var(--color-neutral-500);
+  --color-on-sky-muted: var(--color-neutral-600);
+
+  --color-outline-faint: rgb(0 0 0 / 0.05);
+  --color-outline-subtle: rgb(0 0 0 / 0.1);
+  --color-outline-on-light: rgb(0 0 0 / 0.25);
+  --color-outline-on-dark: rgb(255 255 255 / 0.3);
+  --color-focus: #2563eb;
+
+  --color-dot-dark: var(--color-neutral-500);
+  --color-line-dark: var(--color-neutral-600);
+  --color-timeline-light: #d4d4d4;
+
+  --color-sky-top: #aed6ee;
+  --color-sky-bottom: #f5fafd;
+  --color-cloud: var(--color-paper);
+  --color-cloud-faint: rgb(255 255 255 / 0.8);
+  --color-cloud-shadow: rgb(90 140 190 / 0.35);
+
+  --color-glow-soft: rgb(0 0 0 / 0.14);
+  --color-glow: rgb(0 0 0 / 0.28);
+  --color-glow-strong: rgb(0 0 0 / 0.4);
+
+  --shadow-button: 0 8px 20px -4px var(--glow);
+  --shadow-button-hover: 0 12px 28px -6px var(--glow);
+  --shadow-card-dark: 0 12px 32px -8px var(--color-glow-strong);
+  --shadow-card-light: 0 8px 28px -8px var(--color-glow-soft);
+
+  --radius-card: 2rem;
+  --radius-card-inner: 1.5rem;
+
+  --ease-press: cubic-bezier(0.23, 1, 0.32, 1);
+  --duration-press: 150ms;
+}
+
+/* Airline header sky: soft white cloud puffs, each with a faint shadow, over a blue to white gradient. */
+.sky {
+  background:
+    radial-gradient(ellipse 22% 38% at 90% 24%, var(--color-cloud) 0 45%, transparent 100%),
+    radial-gradient(ellipse 30% 36% at 72% 82%, var(--color-cloud) 0 50%, transparent 100%),
+    radial-gradient(ellipse 18% 30% at 8% 96%, var(--color-cloud-faint) 0 40%, transparent 100%),
+    radial-gradient(ellipse 26% 40% at 90% 36%, var(--color-cloud-shadow) 0 40%, transparent 100%),
+    radial-gradient(ellipse 34% 38% at 72% 94%, var(--color-cloud-shadow) 0 40%, transparent 100%),
+    linear-gradient(to bottom right, var(--color-sky-top), var(--color-sky-bottom));
+}
