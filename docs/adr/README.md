@@ -19,3 +19,5 @@ records *what* we decided and *why*; the PR links to it.
 | [0006](0006-button-atom.md) | Add Button atom | Accepted |
 | [0007](0007-icon-library.md) | Airport-operations icon library | Accepted |
 | [0008](0008-flight-card.md) | FlightCard organism and FlightStop molecule | Accepted |
+| [0009](0009-airline-logos.md) | Airline logo registry and AirlineLogo atom | Proposed |
+| [0010](0010-colour-tokens.md) | Colour tokens and the Foundations/Colours page | Accepted |

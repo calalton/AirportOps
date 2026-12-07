@@ -29,3 +29,14 @@ For every change to how the UI looks (you create, change, or delete a component,
 4. ALWAYS inform the user about the `/ui-review` skill after a change the user can see: "Use the /ui-review skill to see the changed components in Storybook"
 
 <!-- END:storybook-skills -->
+
+## Stories
+- One story per distinct visual state (e.g. dark, light, active, delayed, cancelled). Do not add stories for edge cases, single props reachable through controls, or assertions; put assertions in the `play` function of the story they belong to.
+
+## Comments
+- Don't add comments that restate the code, label obvious sections, or narrate a change. Only comment the non-obvious *why* (a workaround, a constraint, a trade-off). Prop JSDoc stays: Storybook shows it as docs.
+
+## Tokens
+- Any value used in more than one place (colour, shadow, radius, duration, easing, spacing) is a token in the `@theme static` block of `src/app/globals.css`, used by its Tailwind class (`shadow-card-dark`, `rounded-card`, `ease-press`, `duration-(--duration-press)`). Never repeat the raw value inline.
+- Reuse an existing token before adding one. When two tokens would share a value, make one reference the other (`var(--color-neutral-500)`).
+- A new colour token must also be listed in `src/foundations/colors.ts` so it shows on the Foundations/Colours page.
