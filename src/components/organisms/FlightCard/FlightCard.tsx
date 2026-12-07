@@ -1,89 +1,124 @@
 import type { ReactNode } from "react";
-import { Icon } from "../../atoms/Icon";
+import { Icon, type IconName } from "../../atoms/Icon";
 import { FlightStop, type FlightStopProps } from "../../molecules/FlightStop";
+
+export type FlightStatus = "scheduled" | "on-time" | "delayed" | "boarding" | "departed" | "landed" | "cancelled";
+
+const statuses: Record<FlightStatus, { label: string; icon: IconName }> = {
+  scheduled: { label: "Scheduled", icon: "clock" },
+  "on-time": { label: "On time", icon: "success" },
+  delayed: { label: "Delayed", icon: "delay" },
+  boarding: { label: "Boarding", icon: "gate" },
+  departed: { label: "Departed", icon: "departure" },
+  landed: { label: "Landed", icon: "arrival" },
+  cancelled: { label: "Cancelled", icon: "error" },
+};
 
 export type FlightCardProps = {
   airline: string;
   /** Logo shown in the header, e.g. an `<img>` or `<svg>`. Decorative: the airline name is the label. */
   logo?: ReactNode;
-  /** Lowest fare. Omit to hide the price line. */
-  price?: number;
-  currency?: string;
   departure: Omit<FlightStopProps, "className" | "variant">;
   arrival: Omit<FlightStopProps, "className" | "variant">;
+  /** Flight number shown under the airline name, e.g. "BA 117". */
+  flightNumber?: string;
+  status?: FlightStatus;
+  /** Minutes late, shown with `delayed`, e.g. "Delayed 25 min". */
+  delayMinutes?: number;
   /** `dark` is a charcoal card, `light` a white card. */
   variant?: "dark" | "light";
-  /** Marks the selected card with a solid outline and `aria-current`. */
+  /** Marks the selected card: it inverts exactly like an active Button and sets `aria-current`. */
   active?: boolean;
   className?: string;
 };
 
-const formatPrice = (price: number, currency: string) =>
-  new Intl.NumberFormat("en-US", { style: "currency", currency, maximumFractionDigits: 0 }).format(price);
-
-// What differs per variant; layout and the sky header are shared.
-const surfaces = {
+const looks = {
   dark: {
-    card: "bg-[#1a1a1a] shadow-[0_12px_32px_-8px_rgba(0,0,0,0.4)]",
-    dot: "bg-neutral-500",
-    line: "bg-neutral-600",
-    active: "ring-2 ring-[#1a1a1a] ring-offset-2 ring-offset-neutral-100",
+    card: "bg-ink shadow-card-dark",
+    dot: "bg-dot-dark",
+    line: "bg-line-dark",
+    rest: "",
+    active: "",
   },
   light: {
-    card: "bg-white shadow-[0_8px_28px_-8px_rgba(0,0,0,0.18)] ring-1 ring-black/5",
-    dot: "bg-neutral-300",
-    line: "bg-neutral-300",
-    active: "ring-2 ring-[#1a1a1a] ring-offset-2 ring-offset-neutral-100",
+    card: "bg-paper shadow-card-light",
+    dot: "bg-timeline-light",
+    line: "bg-timeline-light",
+    rest: "ring-1 ring-outline-faint",
+    active: "ring-1 ring-outline-on-light",
   },
 } as const;
+
+const inverse = { dark: "light", light: "dark" } as const;
 
 export function FlightCard({
   airline,
   logo,
-  price,
-  currency = "USD",
+  flightNumber,
+  status,
+  delayMinutes,
   departure,
   arrival,
   variant = "dark",
   active = false,
   className = "",
 }: FlightCardProps) {
-  const s = surfaces[variant];
+  const appearance = active ? inverse[variant] : variant;
+  const look = looks[appearance];
+  const state = status ? statuses[status] : undefined;
+  const statusText = state && (status === "delayed" && delayMinutes ? `${state.label} ${delayMinutes} min` : state.label);
+  const cancelled = status === "cancelled";
+  const fill = active && appearance === "dark" ? "bg-charcoal ring-1 ring-outline-on-dark shadow-card-dark" : look.card;
+  const outline = active ? (appearance === "dark" ? "" : look.active) : look.rest;
   return (
     <article
       aria-label={`${airline}, ${departure.code} to ${arrival.code}`}
       aria-current={active || undefined}
-      className={`w-72 rounded-[2rem] p-2 transition-shadow duration-150 ${s.card} ${active ? s.active : ""} ${className}`}
+      className={`w-72 rounded-card p-2 transition-[background-color,box-shadow] duration-(--duration-press) ${fill} ${outline} ${className}`}
     >
-      <header className="relative flex items-center gap-4 overflow-hidden rounded-3xl bg-[radial-gradient(45%_80%_at_88%_0%,rgba(255,255,255,0.8),transparent),radial-gradient(40%_60%_at_30%_105%,rgba(255,255,255,0.65),transparent),radial-gradient(35%_55%_at_60%_20%,rgba(255,255,255,0.35),transparent),linear-gradient(180deg,#aed6ee,#d3e8f4)] px-4 py-3 text-neutral-900">
+      <header className="relative flex items-center gap-4 overflow-hidden rounded-card-inner sky px-4 py-3 text-ink">
         {logo && (
-          <span aria-hidden="true" className="flex size-12 shrink-0 items-center justify-center">
+          // Fixed height, artwork width (max 3rem): a wide mark cannot push the name along.
+          <span
+            aria-hidden="true"
+            className={`relative flex shrink-0 items-center [&>*]:h-full! [&>*]:w-auto! [&>*]:max-w-12! ${state || flightNumber ? "h-8" : "h-6"}`}
+          >
             {logo}
           </span>
         )}
-        <div className="min-w-0">
+        <div className="relative min-w-0">
           <h3 className="truncate text-lg font-semibold leading-tight">{airline}</h3>
-          {price !== undefined && <p className="text-sm text-neutral-600">from {formatPrice(price, currency)}</p>}
+          {(flightNumber || state) && (
+            <p className="mt-0.5 flex items-center gap-2 text-sm text-on-sky-muted">
+              {flightNumber && <span>{flightNumber}</span>}
+              {state && (
+                <span
+                  className="inline-flex items-center gap-1 whitespace-nowrap font-semibold"
+                >
+                  <Icon name={state.icon} size={12} />
+                  {statusText}
+                </span>
+              )}
+            </p>
+          )}
         </div>
-        <Icon name="plane" size={12} className="absolute right-4 top-2.5 rotate-[-20deg] text-neutral-500/70" />
-        <Icon name="plane" size={10} className="absolute right-12 top-1.5 rotate-[-35deg] text-neutral-500/40" />
       </header>
 
-      <ol className="px-5 pb-5 pt-5">
+      <ol className="px-4 pb-3 pt-4">
         {[
           { label: "Departure", stop: departure },
           { label: "Arrival", stop: arrival },
         ].map(({ label, stop }, i) => (
-          <li key={label} className={`relative pl-6 ${i === 0 ? "pb-6" : ""}`}>
-            <span aria-hidden="true" className={`absolute left-0 top-[0.7rem] size-1.5 rounded-full ${s.dot}`} />
+          <li key={label} className={`relative pl-6 ${i === 0 ? "pb-4" : ""}`}>
+            <span aria-hidden="true" className={`absolute left-0 top-[0.7rem] size-1.5 rounded-full ${look.dot}`} />
             {i === 0 && (
               <span
                 aria-hidden="true"
-                className={`absolute left-[calc(0.1875rem-0.5px)] top-[0.9rem] h-[calc(100%+0.1rem)] w-px ${s.line}`}
+                className={`absolute left-[calc(0.1875rem-0.5px)] top-[0.9rem] h-[calc(100%+0.1rem)] w-px ${look.line}`}
               />
             )}
             <span className="sr-only">{label}</span>
-            <FlightStop {...stop} variant={variant} />
+            <FlightStop {...stop} cancelled={cancelled} variant={appearance} />
           </li>
         ))}
       </ol>
