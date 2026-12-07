@@ -40,3 +40,14 @@ For every change to how the UI looks (you create, change, or delete a component,
 - Any value used in more than one place (colour, shadow, radius, duration, easing, spacing) is a token in the `@theme static` block of `src/app/globals.css`, used by its Tailwind class (`shadow-card-dark`, `rounded-card`, `ease-press`, `duration-(--duration-press)`). Never repeat the raw value inline.
 - Reuse an existing token before adding one. When two tokens would share a value, make one reference the other (`var(--color-neutral-500)`).
 - A new colour token must also be listed in `src/foundations/colors.ts` so it shows on the Foundations/Colours page.
+
+## Light and dark mode
+- Every component that has its own colours takes `variant?: "light" | "dark"` (default `light`) and ships a story for each (`Light`, `Dark`, with the story's decorator giving it a contrasting backdrop). Colours come from tokens: add a `-on-dark` token rather than reusing a light one. A component with no surface-dependent colour (a single accent dot) needs no variant.
+- Set `color-scheme` (`scheme-light` / `scheme-dark`) on anything with native controls, so pickers, selects and scrollbars match.
+
+## Accessibility
+- Every interactive element is reachable by keyboard in a sensible order, has a visible focus ring (`focus-visible:outline-2 outline-offset-2 outline-focus`, never `outline-none` without a replacement), and an accessible name (visible label, `aria-label`, or `aria-labelledby`).
+- Prefer native elements (`button`, `select`, `input`, radio groups) over ARIA on a `div`. Expose state with `aria-pressed`, `aria-current`, `aria-busy`, `aria-disabled`; mark decorative graphics `aria-hidden`.
+- Touch targets are at least 44px (`min-h-11`).
+- Use the CSS accessibility features every time: `motion-reduce:` on every transition and animation, `forced-colors:` fallbacks for anything shown only by background or shadow (selected, pressed, borders), `:focus-visible` (not `:focus`) for focus styling, and text contrast of at least 4.5:1 (3:1 for large text and UI shapes).
+- A play function's focus rings must not flash in the canvas: wrap every `play` in `testOnly(...)` from `.storybook/testOnly.ts` so it runs in the test run only.
