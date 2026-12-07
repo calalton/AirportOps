@@ -34,8 +34,6 @@ export type FlightCardProps = {
   delayMinutes?: number;
   /** `dark` is a charcoal card, `light` a white card. */
   variant?: "dark" | "light";
-  /** Marks the selected card: it inverts exactly like an active Button and sets `aria-current`. */
-  active?: boolean;
   className?: string;
 };
 
@@ -44,19 +42,15 @@ const looks = {
     card: "bg-ink shadow-card-dark",
     dot: "bg-dot-dark",
     line: "bg-line-dark",
-    rest: "",
-    active: "",
+    outline: "",
   },
   light: {
     card: "bg-paper shadow-card-light",
     dot: "bg-timeline-light",
     line: "bg-timeline-light",
-    rest: "ring-1 ring-outline-faint",
-    active: "ring-1 ring-outline-on-light",
+    outline: "ring-1 ring-outline-faint",
   },
 } as const;
-
-const inverse = { dark: "light", light: "dark" } as const;
 
 export function FlightCard({
   airline,
@@ -67,11 +61,9 @@ export function FlightCard({
   departure,
   arrival,
   variant = "dark",
-  active = false,
   className = "",
 }: FlightCardProps) {
-  const appearance = active ? inverse[variant] : variant;
-  const look = looks[appearance];
+  const look = looks[variant];
   const state = status ? statuses[status] : undefined;
   const statusText =
     state &&
@@ -79,20 +71,10 @@ export function FlightCard({
       ? `${state.label} ${delayMinutes} min`
       : state.label);
   const cancelled = status === "cancelled";
-  const fill =
-    active && appearance === "dark"
-      ? "bg-charcoal ring-1 ring-outline-on-dark shadow-card-dark"
-      : look.card;
-  const outline = active
-    ? appearance === "dark"
-      ? ""
-      : look.active
-    : look.rest;
   return (
     <article
       aria-label={`${airline}, ${departure.code} to ${arrival.code}`}
-      aria-current={active || undefined}
-      className={`w-72 rounded-card p-2 transition-[background-color,box-shadow] duration-(--duration-press) ${fill} ${outline} ${className}`}
+      className={`w-72 rounded-card p-2 transition-[background-color,box-shadow] duration-(--duration-press) ${look.card} ${look.outline} ${className}`}
     >
       <header className="relative flex items-center gap-4 overflow-hidden rounded-card-inner sky px-4 py-3 text-ink">
         {logo && (
@@ -139,7 +121,7 @@ export function FlightCard({
               />
             )}
             <span className="sr-only">{label}</span>
-            <FlightStop {...stop} cancelled={cancelled} variant={appearance} />
+            <FlightStop {...stop} cancelled={cancelled} variant={variant} />
           </li>
         ))}
       </ol>

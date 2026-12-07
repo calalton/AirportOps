@@ -106,26 +106,6 @@ export const Light = meta.story({
   }),
 });
 
-export const ActiveDark = meta.story({
-  args: { active: true },
-  play: testOnly(async ({ canvas }) => {
-    await expect(canvas.getByRole("article")).toHaveAttribute(
-      "aria-current",
-      "true",
-    );
-  }),
-});
-
-export const ActiveLight = meta.story({
-  args: {
-    variant: "light",
-    active: true,
-    airline: "Gulf Air",
-    flightNumber: "GF 5",
-    logo: <AirlineLogo iata="GF" />,
-  },
-});
-
 type Example = {
   iata: string;
   airline: string;
