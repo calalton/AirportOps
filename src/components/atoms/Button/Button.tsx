@@ -20,9 +20,7 @@ type Common = {
   loading?: boolean;
 };
 
-/** A real `<button>` (onClick, forms). */
 type AsButton = Common & Omit<ButtonHTMLAttributes<HTMLButtonElement>, "children"> & { href?: undefined };
-/** A link (`<a>`, or Next `<Link>` for internal paths) when `href` is given. */
 type AsLink = Common & Omit<AnchorHTMLAttributes<HTMLAnchorElement>, "children"> & { href: string; disabled?: boolean };
 
 type WithText = { children: ReactNode; icon?: IconName };
@@ -31,26 +29,24 @@ type IconOnly = { children?: undefined; icon: IconName; "aria-label": string };
 
 export type ButtonProps = (AsButton | AsLink) & (WithText | IconOnly);
 
-// What differs per variant, at rest and when `active`. Everything else lives in `base`;
-// shadow colour comes from --glow. Active is monotone: the button inverts (white on `dark`, charcoal on `light`).
 const variants = {
   dark: {
-    rest: "bg-[#1a1a1a] text-white [--glow:rgba(0,0,0,0.28)] hover:bg-black",
-    active: "bg-white text-[#1a1a1a] ring-1 ring-black/25 [--glow:rgba(0,0,0,0.14)]",
+    rest: "bg-ink text-paper [--glow:var(--color-glow)] hover:bg-ink-strong",
+    active: "bg-paper text-ink ring-1 ring-outline-on-light [--glow:var(--color-glow-soft)]",
   },
   light: {
-    rest: "bg-white text-[#1a1a1a] ring-1 ring-black/10 [--glow:rgba(0,0,0,0.14)] hover:bg-neutral-50",
-    active: "bg-neutral-800 text-white ring-1 ring-white/30 [--glow:rgba(0,0,0,0.4)]",
+    rest: "bg-paper text-ink ring-1 ring-outline-subtle [--glow:var(--color-glow-soft)] hover:bg-paper-hover",
+    active: "bg-charcoal text-paper ring-1 ring-outline-on-dark [--glow:var(--color-glow-strong)]",
   },
 } as const;
 
 const base = [
   "inline-flex shrink-0 cursor-pointer whitespace-nowrap touch-manipulation select-none items-center justify-center gap-3",
   "rounded-full text-xl font-medium",
-  "shadow-[0_8px_20px_-4px_var(--glow)] hover:shadow-[0_12px_28px_-6px_var(--glow)]",
-  "transition-[transform,box-shadow,background-color,color] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] active:scale-[0.97]",
+  "shadow-button hover:shadow-button-hover",
+  "transition-[transform,box-shadow,background-color,color] duration-(--duration-press) ease-press active:scale-[0.97]",
   "motion-reduce:transition-none motion-reduce:active:scale-100",
-  "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2563eb]",
+  "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus",
   "forced-colors:border forced-colors:border-[ButtonText]",
   "disabled:cursor-not-allowed disabled:opacity-50 disabled:shadow-none disabled:active:scale-100",
   "aria-busy:cursor-progress aria-busy:opacity-80",

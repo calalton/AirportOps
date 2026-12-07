@@ -9,10 +9,7 @@ import {
   type LucideIcon,
 } from "lucide-react";
 
-/**
- * Airport-operations icon registry. Icons come from lucide-react (ISC licence).
- * To add one: import it above and add it to a category below.
- */
+// Icons come from lucide-react (ISC). To add one, import it above and add it to a category.
 export const iconCategories = {
   flights: {
     plane: Plane,

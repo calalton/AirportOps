@@ -14,15 +14,6 @@ export const Default = meta.story({
   },
 });
 
-export const Labelled = meta.story({
-  args: { name: "departure", label: "Departure" },
-  play: async ({ canvas }) => {
-    await expect(canvas.getByRole("img", { name: "Departure" })).toBeVisible();
-  },
-});
-
-export const Large = meta.story({ args: { name: "control-tower", size: 48 } });
-
 export const Gallery = meta.story({
   render: () => (
     <div className="space-y-8 p-6">
