@@ -22,3 +22,5 @@ records *what* we decided and *why*; the PR links to it.
 | [0009](0009-airline-logos.md) | Airline logo registry and AirlineLogo atom | Proposed |
 | [0010](0010-colour-tokens.md) | Colour tokens and the Foundations/Colours page | Accepted |
 | [0011](0011-flight-status-summary.md) | FlightStatusSummary organism | Accepted |
+| [0012](0012-flight-search-bar.md) | FlightSearchBar organism | Accepted |
+| [0013](0013-field-validation.md) | Field validation: native controls, no form library | Accepted |
