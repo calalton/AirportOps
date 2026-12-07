@@ -18,3 +18,4 @@ records *what* we decided and *why*; the PR links to it.
 | [0005](0005-atomic-design-structure.md) | Organise components with atomic design | Accepted |
 | [0006](0006-button-atom.md) | Add Button atom | Accepted |
 | [0007](0007-icon-library.md) | Airport-operations icon library | Accepted |
+| [0008](0008-flight-card.md) | FlightCard organism and FlightStop molecule | Accepted |
