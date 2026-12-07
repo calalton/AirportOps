@@ -36,8 +36,13 @@ const looks = {
   light: {
     card: "bg-paper ring-1 ring-outline-faint shadow-card-light",
     title: "text-ink",
+    muted: "text-on-light-secondary",
   },
-  dark: { card: "bg-ink shadow-card-dark", title: "text-paper" },
+  dark: {
+    card: "bg-ink shadow-card-dark",
+    title: "text-paper",
+    muted: "text-on-dark-secondary",
+  },
 } as const;
 
 export function FlightStatusSummary({
@@ -50,6 +55,11 @@ export function FlightStatusSummary({
 }: FlightStatusSummaryProps) {
   const titleId = useId();
   const look = looks[variant];
+  const chosen = groups.find((g) => g.key === selected);
+  const total = groups.reduce((sum, g) => sum + counts[g.key], 0);
+  const centre = chosen
+    ? { value: counts[chosen.key], label: chosen.label }
+    : { value: total, label: total === 1 ? "flight" : "flights" };
   return (
     <section
       aria-labelledby={titleId}
@@ -61,7 +71,7 @@ export function FlightStatusSummary({
           {title}
         </h2>
       </div>
-      <div className="py-4">
+      <div className="relative py-4">
         <Donut
           variant={variant}
           segments={groups.map(({ key, tone }) => ({
@@ -74,6 +84,19 @@ export function FlightStatusSummary({
               : []
           }
         />
+        <p
+          role="status"
+          className="absolute inset-0 flex flex-col items-center justify-center text-center"
+        >
+          <span
+            className={`font-display text-display font-semibold tabular-nums leading-none ${look.title}`}
+          >
+            {centre.value}
+          </span>
+          <span className={`mt-1 text-label ${look.muted}`}>
+            {centre.label}
+          </span>
+        </p>
       </div>
       <ul className="divide-y divide-outline-faint">
         {groups.map(({ key, label, tone }) => (

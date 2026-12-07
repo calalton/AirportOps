@@ -25,3 +25,6 @@ The flight card shows one flight's status. We also want an at-a-glance summary o
 ## Consequences
 - The five groups are fixed. Adding a group means a new tone token.
 - A dark variant would need its own chart tokens.
+
+## Update: count in the donut
+The donut centre shows the total flights (or the selected group's count and name), as a polite live status. The page no longer needs a separate count line.

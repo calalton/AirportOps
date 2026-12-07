@@ -51,8 +51,10 @@ export const Light = meta.story({
     const delayed = canvas.getByRole("button", { name: /Delayed/ });
     const landed = canvas.getByRole("button", { name: /Landed/ });
     await expect(delayed).toHaveAttribute("aria-pressed", "true");
+    await expect(canvas.getByRole("status")).toHaveTextContent(/^\d+Delayed$/);
     await userEvent.click(landed);
     await expect(landed).toHaveAttribute("aria-pressed", "true");
+    await expect(canvas.getByRole("status")).toHaveTextContent(/^\d+Landed$/);
     await expect(delayed).toHaveAttribute("aria-pressed", "false");
     await userEvent.click(landed);
     await expect(landed).toHaveAttribute("aria-pressed", "false");
